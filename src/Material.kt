@@ -1,3 +1,6 @@
+import kotlin.math.min
+import kotlin.math.sqrt
+
 data class ScatterResult(
     val attenuation: Color,
     val scattered: Ray
@@ -41,8 +44,12 @@ class Dielectric(
         val ri = if (rec.frontFace) (1.0 / refractionIndex) else refractionIndex
 
         val unitDirection = rIn.direction.unitVector()
-        val refracted = unitDirection.refract(rec.normal, ri)
+        val cosTheta = min((-unitDirection.dot(rec.normal)), 1.0)
+        val sinTheta = sqrt(1.0 - cosTheta * cosTheta)
 
-        return ScatterResult(Color(1.0, 1.0, 1.0), Ray(rec.p, refracted))
+        val cannotRefract = ri * sinTheta > 1.0
+        val direction = if (cannotRefract) unitDirection.reflect(rec.normal) else unitDirection.refract(rec.normal, ri)
+
+        return ScatterResult(Color(1.0, 1.0, 1.0), Ray(rec.p, direction))
     }
 }

@@ -6,7 +6,7 @@ fun main() {
 
     val matGround = Lambertian(Color(0.8, 0.8, 0.0))
     val matCenter = Lambertian(Color(0.1, 0.2, 0.5))
-    val matLeft = Dielectric(1.5)
+    val matLeft = Dielectric(1.00 / 1.33)
     val matRight = Metal(Color(0.8, 0.6, 0.2), 1.0)
 
     world.add(Sphere(Vec3(0.0, -100.5, -1.0), 100.0, matGround))
