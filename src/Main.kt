@@ -1,34 +1,55 @@
 import java.io.File
 import kotlin.math.sqrt
+import kotlin.random.Random
 
 fun main() {
     val world = HittableList()
 
-    val matGround = Lambertian(Color(0.8, 0.8, 0.0))
-    val matCenter = Lambertian(Color(0.1, 0.2, 0.5))
-    val matLeft = Dielectric(1.5)
-    val matBubble = Dielectric(1.00 / 1.50)
-    val matRight = Metal(Color(0.8, 0.6, 0.2), 1.0)
+    val groundMaterial = Lambertian(Color(0.5, 0.5, 0.5))
+    world.add(Sphere(Vec3(0.0, -1000.0, 0.0), 1000.0, groundMaterial))
 
-    world.add(Sphere(Vec3(0.0, -100.5, -1.0), 100.0, matGround))
-    world.add(Sphere(Vec3(0.0, 0.0, -1.2), 0.5, matCenter))
-    world.add(Sphere(Vec3(-1.0, 0.0, -1.0), 0.5, matLeft))
-    world.add(Sphere(Vec3(-1.0, 0.0, -1.0), 0.4, matBubble))
-    world.add(Sphere(Vec3(1.0, 0.0, -1.0), 0.5, matRight))
+    for (a in -11..<11) {
+        for (b in -11..<11) {
+            val chooseMat = Random.nextDouble()
+            val center = Vec3(a + 0.9 * Random.nextDouble(), 0.2, b + 0.9 * Random.nextDouble())
+
+            if ((center - Vec3(4.0, 0.2, 0.0)).length() > 0.9) {
+                val sphereMaterial: Material = when {
+                    chooseMat < 0.8 -> {
+                        // diffuse
+                        Lambertian(randomVec3() * randomVec3())
+                    }
+                    chooseMat < 0.95 -> {
+                        // metal
+                        Metal(randomVec3(0.5, 1.0), Random.nextDouble(0.0, 0.5))
+                    }
+                    else -> {
+                        // glass
+                        Dielectric(1.5)
+                    }
+                }
+                world.add(Sphere(center, 0.2, sphereMaterial))
+            }
+        }
+    }
+
+    world.add(Sphere(Vec3(0.0, 1.0, 0.0), 1.0, Dielectric(1.5)))
+    world.add(Sphere(Vec3(-4.0, 1.0, 0.0), 1.0, Lambertian(Color(0.4, 0.2, 0.1))))
+    world.add(Sphere(Vec3(4.0, 1.0, 0.0), 1.0, Metal(Color(0.7, 0.6, 0.5), 0.0)))
 
     val cam = Camera(
         16.0 / 9.0,
-        400,
-        100,
+        1200,
+        500,
         50,
 
         20.0,
-        Vec3(-2.0, 2.0, 1.0),
-        Vec3(0.0, 0.0, -1.0),
+        Vec3(13.0, 2.0, 3.0),
+        Vec3(0.0, 0.0, 0.0),
         Vec3(0.0, 1.0, 0.0),
 
-        10.0,
-        3.4
+        0.6,
+        10.0
     )
 
     cam.render(world)
