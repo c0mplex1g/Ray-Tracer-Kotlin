@@ -1,4 +1,5 @@
 import kotlin.math.abs
+import kotlin.math.min
 import kotlin.math.sqrt
 import kotlin.random.Random
 
@@ -47,6 +48,13 @@ class Vec3(val x: Double = 0.0,
     }
 
     fun reflect(n: Vec3) : Vec3 = this - 2 * this.dot(n) * n
+
+    fun refract(n: Vec3, etaiOverEtat: Double) : Vec3 {
+        val cosTheta = min((-this).dot(n), 1.0)
+        val rOutPerp = etaiOverEtat * (this + cosTheta * n)
+        val rOutParallel = -sqrt(abs(1.0 - rOutPerp.lengthSquared())) * n
+        return rOutPerp + rOutParallel
+    }
 }
 
 operator fun Double.times(v: Vec3) = Vec3(this * v.x, this * v.y, this * v.z)

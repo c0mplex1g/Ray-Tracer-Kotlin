@@ -33,3 +33,16 @@ class Metal(
             null
     }
 }
+
+class Dielectric(
+    val refractionIndex: Double
+) : Material {
+    override fun scatter(rIn: Ray, rec: HitRecord): ScatterResult? {
+        val ri = if (rec.frontFace) (1.0 / refractionIndex) else refractionIndex
+
+        val unitDirection = rIn.direction.unitVector()
+        val refracted = unitDirection.refract(rec.normal, ri)
+
+        return ScatterResult(Color(1.0, 1.0, 1.0), Ray(rec.p, refracted))
+    }
+}
