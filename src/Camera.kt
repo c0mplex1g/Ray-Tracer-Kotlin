@@ -1,11 +1,16 @@
 import java.io.File
+import kotlin.math.tan
 import kotlin.random.Random
 
 class Camera(
-    val aspectRatio: Double = 1.0,
-    val imageWidth: Int = 100,
-    val samplesPerPixel: Int = 10,
-    val maxDepth: Int = 10
+    private val aspectRatio: Double = 1.0,
+    private val imageWidth: Int = 100,
+    private val samplesPerPixel: Int = 10,
+    private val maxDepth: Int = 10,
+    private val vfov: Double = 90.0,
+    private val lookFrom: Vec3 = Vec3(0.0, 0.0, 0.0),
+    private val lookAt: Vec3 = Vec3(0.0, 0.0, -1.0),
+    private val vup: Vec3 = Vec3(0.0, 1.0, 0.0)
 ) {
     private var imageHeight = 0
     private var pixelSamplesScale = 0.0
@@ -13,6 +18,9 @@ class Camera(
     private var pixel00Loc = Vec3()
     private var pixelDeltaU = Vec3()
     private var pixelDeltaV = Vec3()
+    private var u = Vec3()
+    private var v = Vec3()
+    private var w = Vec3()
 
     fun render(world: Hittable, file: File = File("image.ppm")) {
         initialize()
@@ -39,17 +47,25 @@ class Camera(
 
         pixelSamplesScale = 1.0 / samplesPerPixel
 
-        val focalLength = 1.0
-        val viewportHeight = 2.0
+        center = lookFrom
+
+        val focalLength = (lookFrom - lookAt).length()
+        val theta = deg2rad(vfov)
+        val h = tan(theta / 2)
+        val viewportHeight = 2 * h * focalLength
         val viewportWidth = viewportHeight * (imageWidth.toDouble() / imageHeight)
 
-        val viewportU = Vec3(viewportWidth, 0.0, 0.0)
-        val viewportV = Vec3(0.0, -viewportHeight, 0.0)
+        w = (lookFrom - lookAt).unitVector()
+        u = vup.cross(w).unitVector()
+        v = w.cross(u)
+
+        val viewportU = viewportWidth * u
+        val viewportV = viewportHeight * -v
 
         pixelDeltaU = viewportU / imageWidth
         pixelDeltaV = viewportV / imageHeight
 
-        val viewportUpperLeft = center - Vec3(0.0, 0.0, focalLength) - viewportU / 2 - viewportV / 2
+        val viewportUpperLeft = center - (focalLength * w) - viewportU / 2 - viewportV / 2
         pixel00Loc = viewportUpperLeft + 0.5 * (pixelDeltaU + pixelDeltaV)
     }
 

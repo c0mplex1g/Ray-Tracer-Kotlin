@@ -16,7 +16,16 @@ fun main() {
     world.add(Sphere(Vec3(-1.0, 0.0, -1.0), 0.4, matBubble))
     world.add(Sphere(Vec3(1.0, 0.0, -1.0), 0.5, matRight))
 
-    val cam = Camera(16.0 / 9.0, 400, 100, 50)
+    val cam = Camera(
+        16.0 / 9.0,
+        400,
+        100,
+        50,
+        90.0,
+        Vec3(-2.0, 2.0, 1.0),
+        Vec3(0.0, 0.0, -1.0),
+        Vec3(0.0, 1.0, 0.0)
+    )
 
     cam.render(world)
 
