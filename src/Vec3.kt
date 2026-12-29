@@ -80,3 +80,10 @@ fun randomOnHemisphere(normal: Vec3) : Vec3 {
     else
         -onUnitSphere
 }
+
+fun randomOnUnitDisk() : Vec3 {
+    while (true) {
+        val p = Vec3(Random.nextDouble(-1.0, 1.0), Random.nextDouble(-1.0, 1.0), 0.0)
+        if (p.lengthSquared() < 1) return p
+    }
+}

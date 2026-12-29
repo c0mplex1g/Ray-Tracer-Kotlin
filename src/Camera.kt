@@ -7,10 +7,14 @@ class Camera(
     private val imageWidth: Int = 100,
     private val samplesPerPixel: Int = 10,
     private val maxDepth: Int = 10,
+
     private val vfov: Double = 90.0,
     private val lookFrom: Vec3 = Vec3(0.0, 0.0, 0.0),
     private val lookAt: Vec3 = Vec3(0.0, 0.0, -1.0),
-    private val vup: Vec3 = Vec3(0.0, 1.0, 0.0)
+    private val vup: Vec3 = Vec3(0.0, 1.0, 0.0),
+
+    private val defocusAngle: Double = 0.0,
+    private val focusDist: Double = 10.0
 ) {
     private var imageHeight = 0
     private var pixelSamplesScale = 0.0
@@ -21,6 +25,8 @@ class Camera(
     private var u = Vec3()
     private var v = Vec3()
     private var w = Vec3()
+    private var defocusDiskU = Vec3()
+    private var defocusDiskV = Vec3()
 
     fun render(world: Hittable, file: File = File("image.ppm")) {
         initialize()
@@ -49,10 +55,10 @@ class Camera(
 
         center = lookFrom
 
-        val focalLength = (lookFrom - lookAt).length()
+//        val focalLength = (lookFrom - lookAt).length()
         val theta = deg2rad(vfov)
         val h = tan(theta / 2)
-        val viewportHeight = 2 * h * focalLength
+        val viewportHeight = 2 * h * focusDist
         val viewportWidth = viewportHeight * (imageWidth.toDouble() / imageHeight)
 
         w = (lookFrom - lookAt).unitVector()
@@ -65,15 +71,19 @@ class Camera(
         pixelDeltaU = viewportU / imageWidth
         pixelDeltaV = viewportV / imageHeight
 
-        val viewportUpperLeft = center - (focalLength * w) - viewportU / 2 - viewportV / 2
+        val viewportUpperLeft = center - (focusDist * w) - viewportU / 2 - viewportV / 2
         pixel00Loc = viewportUpperLeft + 0.5 * (pixelDeltaU + pixelDeltaV)
+
+        val defocusRadius = focusDist * tan(deg2rad(defocusAngle / 2))
+        defocusDiskU = u * defocusRadius
+        defocusDiskV = v * defocusRadius
     }
 
     private fun getRay(i: Int, j: Int) : Ray {
         val offset = sampleSquare()
         val pixelSample = pixel00Loc + ((i + offset.x) * pixelDeltaU) + ((j + offset.y) * pixelDeltaV)
 
-        val rayOrigin = center
+        val rayOrigin = if (defocusAngle <= 0) center else defocusDiskSample()
         val rayDirection = pixelSample - rayOrigin
 
         return Ray(rayOrigin, rayDirection)
@@ -97,5 +107,10 @@ class Camera(
         val unitDir = r.direction.unitVector()
         val a = 0.5 * (unitDir.y + 1.0)
         return (1.0 - a) * Color(1.0, 1.0, 1.0) + a * Color(0.5, 0.7, 1.0)
+    }
+
+    private fun defocusDiskSample() : Vec3 {
+        val p = randomOnUnitDisk()
+        return center + (p.x * defocusDiskU) + (p.y * defocusDiskV)
     }
 }
