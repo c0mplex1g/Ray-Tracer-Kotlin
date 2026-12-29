@@ -1,4 +1,5 @@
 import kotlin.math.min
+import kotlin.math.pow
 import kotlin.math.sqrt
 
 data class ScatterResult(
@@ -51,5 +52,13 @@ class Dielectric(
         val direction = if (cannotRefract) unitDirection.reflect(rec.normal) else unitDirection.refract(rec.normal, ri)
 
         return ScatterResult(Color(1.0, 1.0, 1.0), Ray(rec.p, direction))
+    }
+
+    companion object {
+        fun reflectance(cosine: Double, refractionIndex: Double) : Double {
+            var r0 = (1 - refractionIndex) / (1 + refractionIndex)
+            r0 *= r0
+            return r0 + (1 - r0) * (1 - cosine).pow(5)
+        }
     }
 }

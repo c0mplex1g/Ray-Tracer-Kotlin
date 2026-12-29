@@ -6,12 +6,14 @@ fun main() {
 
     val matGround = Lambertian(Color(0.8, 0.8, 0.0))
     val matCenter = Lambertian(Color(0.1, 0.2, 0.5))
-    val matLeft = Dielectric(1.00 / 1.33)
+    val matLeft = Dielectric(1.5)
+    val matBubble = Dielectric(1.00 / 1.50)
     val matRight = Metal(Color(0.8, 0.6, 0.2), 1.0)
 
     world.add(Sphere(Vec3(0.0, -100.5, -1.0), 100.0, matGround))
     world.add(Sphere(Vec3(0.0, 0.0, -1.2), 0.5, matCenter))
     world.add(Sphere(Vec3(-1.0, 0.0, -1.0), 0.5, matLeft))
+    world.add(Sphere(Vec3(-1.0, 0.0, -1.0), 0.4, matBubble))
     world.add(Sphere(Vec3(1.0, 0.0, -1.0), 0.5, matRight))
 
     val cam = Camera(16.0 / 9.0, 400, 100, 50)
