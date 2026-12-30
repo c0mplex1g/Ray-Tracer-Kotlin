@@ -1,9 +1,10 @@
-class HittableList() : Hittable {
-
-    val objects = mutableListOf<Hittable>()
+class HittableList : Hittable {
+    private val objects = mutableListOf<Hittable>()
+    private var bbox = AABB()
 
     fun add(obj: Hittable) {
         objects.add(obj)
+        bbox = AABB(bbox, obj.boundingBox())
     }
 
     fun clear() {
@@ -22,4 +23,6 @@ class HittableList() : Hittable {
 
         return closestHit
     }
+
+    override fun boundingBox(): AABB = bbox
 }

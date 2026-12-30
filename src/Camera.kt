@@ -85,8 +85,9 @@ class Camera(
 
         val rayOrigin = if (defocusAngle <= 0) center else defocusDiskSample()
         val rayDirection = pixelSample - rayOrigin
+        val rayTime = Random.nextDouble()
 
-        return Ray(rayOrigin, rayDirection)
+        return Ray(rayOrigin, rayDirection, rayTime)
     }
 
     private fun sampleSquare() : Vec3 = Vec3(Random.nextDouble() - 0.5, Random.nextDouble() - 0.5, 0.0)

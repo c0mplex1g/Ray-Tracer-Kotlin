@@ -11,7 +11,9 @@ interface Material {
     fun scatter(rIn: Ray, rec: HitRecord) : ScatterResult? = null
 }
 
-class Lambertian(val albedo: Color) : Material {
+class Lambertian(
+    val albedo: Color
+) : Material {
     override fun scatter(rIn: Ray, rec: HitRecord): ScatterResult? {
         var scatterDirection = rec.normal + randomUnitVector()
 
@@ -19,18 +21,18 @@ class Lambertian(val albedo: Color) : Material {
             scatterDirection = rec.normal
         }
 
-        return ScatterResult(albedo, Ray(rec.p, scatterDirection))
+        return ScatterResult(albedo, Ray(rec.p, scatterDirection, rIn.time))
     }
 }
 
 class Metal(
-    val albedo: Color,
-    val fuzz: Double
-    ) : Material {
+    private val albedo: Color,
+    private val fuzz: Double
+) : Material {
     override fun scatter(rIn: Ray, rec: HitRecord): ScatterResult? {
         var reflected = rIn.direction.reflect(rec.normal)
         reflected = reflected.unitVector() + (fuzz * randomUnitVector())
-        val res = ScatterResult(albedo, Ray(rec.p, reflected))
+        val res = ScatterResult(albedo, Ray(rec.p, reflected, rIn.time))
         return if (res.scattered.direction.dot(rec.normal) > 0.0)
             res
         else
@@ -39,7 +41,7 @@ class Metal(
 }
 
 class Dielectric(
-    val refractionIndex: Double
+    private val refractionIndex: Double
 ) : Material {
     override fun scatter(rIn: Ray, rec: HitRecord): ScatterResult? {
         val ri = if (rec.frontFace) (1.0 / refractionIndex) else refractionIndex
@@ -51,7 +53,7 @@ class Dielectric(
         val cannotRefract = ri * sinTheta > 1.0
         val direction = if (cannotRefract) unitDirection.reflect(rec.normal) else unitDirection.refract(rec.normal, ri)
 
-        return ScatterResult(Color(1.0, 1.0, 1.0), Ray(rec.p, direction))
+        return ScatterResult(Color(1.0, 1.0, 1.0), Ray(rec.p, direction, rIn.time))
     }
 
     companion object {

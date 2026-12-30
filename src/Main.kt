@@ -14,21 +14,18 @@ fun main() {
             val center = Vec3(a + 0.9 * Random.nextDouble(), 0.2, b + 0.9 * Random.nextDouble())
 
             if ((center - Vec3(4.0, 0.2, 0.0)).length() > 0.9) {
-                val sphereMaterial: Material = when {
+                when {
                     chooseMat < 0.8 -> {
-                        // diffuse
-                        Lambertian(randomVec3() * randomVec3())
+                        val center2 = center + Vec3(0.0, Random.nextDouble(0.0, 0.5), 0.0)
+                        world.add(Sphere(center, center2, 0.2, Lambertian(randomVec3() * randomVec3())))
                     }
                     chooseMat < 0.95 -> {
-                        // metal
-                        Metal(randomVec3(0.5, 1.0), Random.nextDouble(0.0, 0.5))
+                        world.add(Sphere(center, 0.2, Metal(randomVec3(0.5, 1.0), Random.nextDouble(0.0, 0.5))))
                     }
                     else -> {
-                        // glass
-                        Dielectric(1.5)
+                        world.add(Sphere(center, 0.2, Dielectric(1.5)))
                     }
                 }
-                world.add(Sphere(center, 0.2, sphereMaterial))
             }
         }
     }
@@ -39,8 +36,8 @@ fun main() {
 
     val cam = Camera(
         16.0 / 9.0,
-        1200,
-        500,
+        400,
+        100,
         50,
 
         20.0,

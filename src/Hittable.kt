@@ -13,4 +13,6 @@ data class HitRecord(
 
 interface Hittable {
     fun hit(r: Ray, rayT: Interval) : HitRecord?
+
+    fun boundingBox() : AABB
 }
