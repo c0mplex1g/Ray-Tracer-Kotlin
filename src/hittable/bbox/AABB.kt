@@ -7,9 +7,9 @@ import kotlin.math.max
 import kotlin.math.min
 
 class AABB(
-    private val x: Interval = Interval(),
-    private val y: Interval = Interval(),
-    private val z: Interval = Interval(),
+    private var x: Interval = Interval(),
+    private var y: Interval = Interval(),
+    private var z: Interval = Interval(),
 ) {
     constructor(a: Vec3, b: Vec3) : this(
         Interval(min(a.x, b.x), max(a.x, b.x)),
@@ -59,5 +59,13 @@ class AABB(
     fun longestAxis() : Int {
         return if (x.size() > y.size()) if (x.size() > z.size()) 0 else 2
         else if (y.size() > z.size()) 1 else 2
+    }
+
+    private fun padToMinimums() {
+        val delta: Double = 0.0001
+
+        if (x.size() < delta) x = x.expand(delta)
+        if (y.size() < delta) y = y.expand(delta)
+        if (z.size() < delta) z = z.expand(delta)
     }
 }

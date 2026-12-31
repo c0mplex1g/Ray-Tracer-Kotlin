@@ -1,6 +1,7 @@
 import camera.Camera
 import hittable.bbox.BVHNode
 import hittable.HittableList
+import hittable.Quadrilateral
 import hittable.Sphere
 import utils.Color
 import material.Dielectric
@@ -117,8 +118,40 @@ fun perlinSpheres() {
     cam.render(world)
 }
 
+fun quads() {
+    val world = HittableList()
+
+    val leftRed = Lambertian(Color(1.0, 0.2, 0.2))
+    val backGreen = Lambertian(Color(0.2, 1.0, 0.2))
+    val rightBlue = Lambertian(Color(0.2, 0.2, 1.0))
+    val upperOrange = Lambertian(Color(1.0, 0.5, 0.0))
+    val lowerTeal = Lambertian(Color(0.2, 0.8, 0.8))
+
+    world.add(Quadrilateral(Vec3(-3.0, -2.0, 5.0), Vec3(0.0, 0.0, -4.0), Vec3(0.0, 4.0, 0.0), leftRed))
+    world.add(Quadrilateral(Vec3(-2.0, -2.0, 0.0), Vec3(4.0, 0.0, 0.0), Vec3(0.0, 4.0, 0.0), backGreen))
+    world.add(Quadrilateral(Vec3(3.0, -2.0, 1.0), Vec3(0.0, 0.0, 4.0), Vec3(0.0, 4.0, 0.0), rightBlue))
+    world.add(Quadrilateral(Vec3(-2.0, 3.0, 1.0), Vec3(4.0, 0.0, 0.0), Vec3(0.0, 0.0, 4.0), upperOrange))
+    world.add(Quadrilateral(Vec3(-2.0, -3.0, 5.0), Vec3(4.0, 0.0, 0.0), Vec3(0.0, 0.0, -4.0), lowerTeal))
+
+    val cam = Camera(
+        1.0,
+        400,
+        100,
+        50,
+        80.0,
+        Vec3(0.0, 0.0, 9.0),
+        Vec3(0.0, 0.0, 0.0),
+        Vec3(0.0, 1.0, 0.0),
+        0.0,
+        10.0
+    )
+
+    cam.render(world)
+}
+
 fun main() {
 //    bouncingBalls()
 //    checkeredSpheres()
-    perlinSpheres()
+//    perlinSpheres()
+    quads()
 }
