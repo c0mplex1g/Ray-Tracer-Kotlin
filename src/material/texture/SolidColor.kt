@@ -1,5 +1,6 @@
 package material.texture
 
+import utils.Color
 import utils.Vec3
 
 class SolidColor(

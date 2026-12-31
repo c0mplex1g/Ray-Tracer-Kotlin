@@ -1,7 +1,7 @@
 package material
 
 import hittable.HitRecord
-import material.texture.Color
+import utils.Color
 import material.texture.SolidColor
 import material.texture.Texture
 import utils.Ray

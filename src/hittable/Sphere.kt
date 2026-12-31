@@ -5,6 +5,9 @@ import utils.Vec3
 import hittable.bbox.AABB
 import material.Material
 import utils.Interval
+import utils.pi
+import kotlin.math.acos
+import kotlin.math.atan2
 import kotlin.math.max
 import kotlin.math.sqrt
 
@@ -31,6 +34,15 @@ class Sphere(
         )
     }
 
+    companion object {
+        fun getUV(p: Vec3) : Pair<Double, Double> {
+            val theta = acos(-p.y)
+            val phi = atan2(-p.z, p.x) + pi
+
+            return Pair(phi / (2 * pi), theta / pi)
+        }
+    }
+
     override fun hit(r: Ray, rayT: Interval): HitRecord? {
         val currentCenter = center.at(r.time)
         val oc = currentCenter - r.origin
@@ -53,8 +65,8 @@ class Sphere(
 
         val p = r.at(root)
         val outwardNormal = (p - currentCenter) / radius
-
-        val hr = HitRecord(p, outwardNormal, mat, root, true)
+        val uv = getUV(outwardNormal)
+        val hr = HitRecord(p, outwardNormal, mat, root, true, uv.first, uv.second)
         hr.setFaceNormal(r, outwardNormal)
 
         return hr

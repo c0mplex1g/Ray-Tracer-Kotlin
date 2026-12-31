@@ -2,18 +2,17 @@ import camera.Camera
 import hittable.bbox.BVHNode
 import hittable.HittableList
 import hittable.Sphere
-import material.texture.Color
+import utils.Color
 import material.Dielectric
 import material.Lambertian
 import material.Metal
 import material.texture.Checker
-import utils.Ray
+import material.texture.Noise
 import utils.Vec3
 import utils.randomVec3
-import kotlin.math.sqrt
 import kotlin.random.Random
 
-fun main() {
+fun bouncingBalls() {
     val world = HittableList()
 
 //    val groundMaterial = Lambertian(Color(0.5, 0.5, 0.5))
@@ -69,17 +68,57 @@ fun main() {
 
 }
 
-fun hitSphere(center: Vec3, radius: Double, r: Ray) : Double {
-    val oc = center - r.origin
-    val a = r.direction.dot(r.direction)
-    val b = -2.0 * r.direction.dot(oc)
-    val c = oc.dot(oc) - radius * radius
+fun checkeredSpheres() {
+    val world = HittableList()
 
-    val discriminant = b * b - 4 * a * c
+    val checker = Checker(0.32, Color(0.2, 0.3, 0.1), Color(0.9, 0.9, 0.9))
 
-    return if (discriminant < 0) {
-        -1.0
-    } else {
-        (-b - sqrt(discriminant)) / (2.0 * a)
-    }
+    world.add(Sphere(Vec3(0.0, -10.0, 0.0), 10.0, Lambertian(checker)))
+    world.add(Sphere(Vec3(0.0,  10.0, 0.0), 10.0, Lambertian(checker)))
+
+    val cam = Camera(
+        16.0 / 9.0,
+        400,
+        100,
+        50,
+
+        20.0,
+        Vec3(13.0, 2.0, 3.0),
+        Vec3(0.0, 0.0, 0.0),
+        Vec3(0.0, 1.0, 0.0),
+
+        0.0
+    )
+
+    cam.render(world)
+}
+
+fun perlinSpheres() {
+    val world = HittableList()
+
+    val pertext = Noise(4.0)
+    world.add(Sphere(Vec3(0.0, -1000.0, 0.0), 1000.0, Lambertian(pertext)))
+    world.add(Sphere(Vec3(0.0, 2.0, 0.0), 2.0, Lambertian(pertext)))
+
+    val cam = Camera(
+        16.0 / 9.0,
+        400,
+        100,
+        50,
+
+        20.0,
+        Vec3(13.0, 2.0, 3.0),
+        Vec3(0.0, 0.0, 0.0),
+        Vec3(0.0, 1.0, 0.0),
+
+        0.0
+    )
+
+    cam.render(world)
+}
+
+fun main() {
+//    bouncingBalls()
+//    checkeredSpheres()
+    perlinSpheres()
 }

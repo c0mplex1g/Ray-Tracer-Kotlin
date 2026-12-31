@@ -1,7 +1,5 @@
-package material.texture
+package utils
 
-import utils.Interval
-import utils.Vec3
 import kotlin.math.sqrt
 
 typealias Color = Vec3

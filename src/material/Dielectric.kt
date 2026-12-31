@@ -1,7 +1,7 @@
 package material
 
 import hittable.HitRecord
-import material.texture.Color
+import utils.Color
 import utils.Ray
 import kotlin.math.min
 import kotlin.math.pow

@@ -9,10 +9,11 @@ data class HitRecord(
     var normal: Vec3,
     val mat: Material,
     val t: Double,
-    var frontFace: Boolean
+    var frontFace: Boolean,
+    val u: Double,
+    val v: Double
 ) {
-    val u = 0.0
-    val v = 0.0
+
 
     fun setFaceNormal(r: Ray, outwardNormal: Vec3) {
         frontFace = r.direction.dot(outwardNormal) < 0
