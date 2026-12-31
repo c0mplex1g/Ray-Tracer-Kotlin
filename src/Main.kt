@@ -1,8 +1,12 @@
 import camera.Camera
+import hittable.Hittable
 import hittable.bbox.BVHNode
 import hittable.HittableList
 import hittable.Quadrilateral
+import hittable.Quadrilateral.Companion.box
 import hittable.Sphere
+import hittable.instance.RotateY
+import hittable.instance.Translate
 import utils.Color
 import material.Dielectric
 import material.DiffuseLight
@@ -12,6 +16,7 @@ import material.texture.Checker
 import material.texture.Noise
 import utils.Vec3
 import utils.randomVec3
+import javax.sound.sampled.Port
 import kotlin.random.Random
 
 fun bouncingBalls() {
@@ -197,6 +202,16 @@ fun cornellBox() {
     world.add(Quadrilateral(Vec3(0.0, 0.0, 0.0), Vec3(555.0, 0.0, 0.0), Vec3(0.0, 0.0, 555.0), white))
     world.add(Quadrilateral(Vec3(555.0, 555.0, 555.0), Vec3(-555.0, 0.0, 0.0), Vec3(0.0, 0.0, -555.0), white))
     world.add(Quadrilateral(Vec3(0.0, 0.0, 555.0), Vec3(555.0, 0.0, 0.0), Vec3(0.0, 555.0, 0.0), white))
+
+    var box1: Hittable = box(Vec3(0.0, 0.0, 0.0), Vec3(165.0, 330.0, 165.0), white)
+    box1 = RotateY(box1, 15.0)
+    box1 = Translate(box1, Vec3(265.0, 0.0, 295.0))
+    world.add(box1)
+
+    var box2: Hittable = box(Vec3(0.0, 0.0, 0.0), Vec3(165.0, 165.0, 165.0), white)
+    box2 = RotateY(box2, -18.0)
+    box2 = Translate(box2, Vec3(130.0, 0.0, 65.0))
+    world.add(box2)
 
     val cam = Camera(
         1.0,

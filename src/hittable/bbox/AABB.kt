@@ -7,9 +7,9 @@ import kotlin.math.max
 import kotlin.math.min
 
 class AABB(
-    private var x: Interval = Interval(),
-    private var y: Interval = Interval(),
-    private var z: Interval = Interval(),
+    var x: Interval = Interval(),
+    var y: Interval = Interval(),
+    var z: Interval = Interval(),
 ) {
     constructor(a: Vec3, b: Vec3) : this(
         Interval(min(a.x, b.x), max(a.x, b.x)),
@@ -68,4 +68,6 @@ class AABB(
         if (y.size() < delta) y = y.expand(delta)
         if (z.size() < delta) z = z.expand(delta)
     }
+
+    operator fun plus(offset: Vec3) = AABB(this.x + offset.x, this.y + offset.y, this.z + offset.z)
 }

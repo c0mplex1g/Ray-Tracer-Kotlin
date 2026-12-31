@@ -5,7 +5,7 @@ import utils.Vec3
 import material.Material
 
 data class HitRecord(
-    val p: Vec3,
+    var p: Vec3,
     var normal: Vec3,
     val mat: Material,
     val t: Double,

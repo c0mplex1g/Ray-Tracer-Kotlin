@@ -6,6 +6,8 @@ import utils.Interval
 import utils.Ray
 import utils.Vec3
 import kotlin.math.abs
+import kotlin.math.max
+import kotlin.math.min
 
 class Quadrilateral(
     private val Q: Vec3,
@@ -68,5 +70,27 @@ class Quadrilateral(
         rec.u = a
         rec.v = b
         return true
+    }
+
+    companion object {
+        fun box(a: Vec3, b: Vec3, mat: Material) : HittableList {
+            val sides = HittableList()
+
+            val lo = Vec3(min(a.x, b.x), min(a.y, b.y), min(a.z, b.z))
+            val hi = Vec3(max(a.x, b.x), max(a.y, b.y), max(a.z, b.z))
+
+            val dx = Vec3(hi.x - lo.x, 0.0, 0.0)
+            val dy = Vec3(0.0, hi.y - lo.y, 0.0)
+            val dz = Vec3(0.0, 0.0, hi.z - lo.z)
+
+            sides.add(Quadrilateral(Vec3(lo.x, lo.y, hi.z), dx, dy, mat))
+            sides.add(Quadrilateral(Vec3(hi.x, lo.y, hi.z), -dz, dy, mat))
+            sides.add(Quadrilateral(Vec3(hi.x, lo.y, lo.z), -dx, dy, mat))
+            sides.add(Quadrilateral(Vec3(lo.x, lo.y, lo.z), dz, dy, mat))
+            sides.add(Quadrilateral(Vec3(lo.x, hi.y, hi.z), dx, -dz, mat))
+            sides.add(Quadrilateral(Vec3(lo.x, lo.y, lo.z), dx, dz, mat))
+
+            return sides
+        }
     }
 }

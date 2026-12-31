@@ -1,17 +1,20 @@
 package utils
 
+import hittable.bbox.AABB
 import kotlin.math.abs
 import kotlin.math.min
 import kotlin.math.sqrt
 import kotlin.random.Random
 
-class Vec3(val x: Double = 0.0,
-           val y: Double = 0.0,
-           val z: Double = 0.0) {
+class Vec3(var x: Double = 0.0,
+           var y: Double = 0.0,
+           var z: Double = 0.0) {
 
     operator fun unaryMinus() = Vec3(-x, -y, -z)
 
     operator fun plus(v: Vec3) = Vec3(x + v.x, y + v.y, z + v.z)
+
+    operator fun plus(bbox: AABB) = bbox + this
 
     operator fun minus(v: Vec3) = Vec3(x - v.x, y - v.y, z - v.z)
 
@@ -29,6 +32,13 @@ class Vec3(val x: Double = 0.0,
         0 -> x
         1 -> y
         2 -> z
+        else -> throw IndexOutOfBoundsException("Vec3 index: $i")
+    }
+
+    operator fun set(i: Int, value: Double) = when(i) {
+        0 -> x = value
+        1 -> y = value
+        2 -> z = value
         else -> throw IndexOutOfBoundsException("Vec3 index: $i")
     }
 

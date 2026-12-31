@@ -33,7 +33,11 @@ class Interval(
         val padding = delta / 2
         return Interval(min - padding, max + padding)
     }
+
+    operator fun plus(displacement: Double) = Interval(min + displacement, max + displacement)
 }
 
 val empty = Interval()
 val universe = Interval(Double.NEGATIVE_INFINITY, Double.POSITIVE_INFINITY)
+
+operator fun Double.plus(interval: Interval) = interval + this
