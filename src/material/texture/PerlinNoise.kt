@@ -1,5 +1,7 @@
-package utils
+package material.texture
 
+import utils.Vec3
+import utils.randomVec3
 import kotlin.math.abs
 import kotlin.math.floor
 import kotlin.random.Random

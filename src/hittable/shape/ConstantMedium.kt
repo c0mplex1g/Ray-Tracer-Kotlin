@@ -1,10 +1,9 @@
-package hittable.`object`
+package hittable.shape
 
 import hittable.HitRecord
 import hittable.Hittable
 import hittable.bbox.AABB
 import material.Isotropic
-import material.Material
 import material.texture.SolidColor
 import material.texture.Texture
 import utils.*

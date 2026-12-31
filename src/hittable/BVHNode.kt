@@ -1,8 +1,6 @@
-package hittable.bbox
+package hittable
 
-import hittable.HitRecord
-import hittable.Hittable
-import hittable.HittableList
+import hittable.bbox.AABB
 import utils.Interval
 import utils.Ray
 

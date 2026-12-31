@@ -1,9 +1,7 @@
 package material.texture
 
 import utils.Color
-import utils.PerlinNoise
 import utils.Vec3
-import utils.times
 
 class Noise(
     private val scale: Double

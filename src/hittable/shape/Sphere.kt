@@ -1,4 +1,4 @@
-package hittable.`object`
+package hittable.shape
 
 import hittable.HitRecord
 import hittable.Hittable
