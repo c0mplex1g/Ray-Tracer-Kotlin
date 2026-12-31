@@ -275,6 +275,68 @@ fun cornellSmoke() {
     cam.render(world)
 }
 
+fun finalScene(imageWidth: Int, samplesPerPixel: Int, maxDepth: Int) {
+    val boxes1 = HittableList()
+    val ground = Lambertian(Color(0.48, 0.83, 0.53))
+
+    val boxesPerSide = 20
+    for (i in 0..<boxesPerSide) {
+        for (j in 0..<boxesPerSide) {
+            val w = 100.0
+            val x0 = -1000.0 + i * w
+            val z0 = -1000.0 + j * w
+            val y1 = Random.nextDouble(1.0, 101.0)
+
+            boxes1.add(box(Vec3(x0, 0.0, z0), Vec3(x0 + w, y1, z0 + w), ground))
+        }
+    }
+
+    val world = HittableList()
+    world.add(BVHNode(boxes1))
+
+    val light = DiffuseLight(Color(7.0, 7.0, 7.0))
+    world.add(Quadrilateral(Vec3(123.0, 554.0, 147.0), Vec3(300.0, 0.0, 0.0), Vec3(0.0, 0.0, 265.0), light))
+
+    val center1 = Vec3(400.0, 400.0, 200.0)
+    val center2 = center1 + Vec3(30.0, 0.0, 0.0)
+    world.add(Sphere(center1, center2, 50.0, Lambertian(Color(0.7, 0.3, 0.1))))
+
+    world.add(Sphere(Vec3(260.0, 150.0, 45.0), 50.0, Dielectric(1.5)))
+    world.add(Sphere(Vec3(0.0, 150.0, 145.0), 50.0, Metal(Color(0.8, 0.8, 0.9), 1.0)))
+
+    val boundary = Sphere(Vec3(360.0, 150.0, 145.0), 70.0, Dielectric(1.5))
+    world.add(boundary)
+    world.add(ConstantMedium(boundary, 0.2, Color(0.2, 0.4, 0.9)))
+    val mist = Sphere(Vec3(), 5000.0, Dielectric(1.5))
+    world.add(ConstantMedium(mist, 0.0001, Color(1.0, 1.0, 1.0)))
+
+    val perText = Noise(0.2)
+    world.add(Sphere(Vec3(220.0, 280.0, 300.0), 80.0, Lambertian(perText)))
+
+    val boxes2 = HittableList()
+    val white = Lambertian(Color(0.73, 0.73, 0.73))
+    repeat(1000) {
+        boxes2.add(Sphere(randomVec3(0.0, 165.0), 10.0, white))
+    }
+    world.add(Translate(RotateY(BVHNode(boxes2), 15.0), Vec3(-100.0, 270.0, 395.0)))
+
+    val cam = Camera(
+        1.0,
+        imageWidth,
+        samplesPerPixel,
+        maxDepth,
+        40.0,
+        Vec3(478.0, 278.0, -600.0),
+        Vec3(278.0, 278.0, 0.0),
+        Vec3(0.0, 1.0, 0.0),
+        0.0,
+        10.0,
+        Color(0.0, 0.0, 0.0)
+    )
+
+    cam.render(world)
+}
+
 fun main() {
 //    bouncingBalls()
 //    checkeredSpheres()
@@ -282,5 +344,6 @@ fun main() {
 //    quads()
 //    simpleLight()
 //    cornellBox()
-    cornellSmoke()
+//    cornellSmoke()
+    finalScene(800, 10000, 40)
 }
