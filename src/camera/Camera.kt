@@ -20,7 +20,9 @@ class Camera(
     private val vup: Vec3 = Vec3(0.0, 1.0, 0.0),
 
     private val defocusAngle: Double = 0.0,
-    private val focusDist: Double = 10.0
+    private val focusDist: Double = 10.0,
+
+    private val background: Color = Color()
 ) {
     private var imageHeight = 0
     private var pixelSamplesScale = 0.0
@@ -101,19 +103,15 @@ class Camera(
     private fun rayColor(r: Ray, depth: Int, world: Hittable) : Vec3 {
         if (depth <= 0) return Color()
 
-        val rec = world.hit(r, Interval(0.0001, infinity))
-        if (rec != null) {
-            val scatterResult = rec.mat.scatter(r, rec)
+        val rec = world.hit(r, Interval(0.0001, infinity)) ?: return background
 
-            return if (scatterResult != null)
-                scatterResult.attenuation * rayColor(scatterResult.scattered, depth-1, world)
-            else
-                Color()
-        }
+        val colorFromEmission = rec.mat.emitted(rec.u, rec.v, rec.p)
 
-        val unitDir = r.direction.unitVector()
-        val a = 0.5 * (unitDir.y + 1.0)
-        return (1.0 - a) * Color(1.0, 1.0, 1.0) + a * Color(0.5, 0.7, 1.0)
+        val res = rec.mat.scatter(r, rec) ?: return colorFromEmission
+
+        val colorFromScatter = res.attenuation * rayColor(res.scattered, depth-1, world)
+
+        return colorFromEmission + colorFromScatter
     }
 
     private fun defocusDiskSample() : Vec3 {

@@ -5,6 +5,7 @@ import hittable.Quadrilateral
 import hittable.Sphere
 import utils.Color
 import material.Dielectric
+import material.DiffuseLight
 import material.Lambertian
 import material.Metal
 import material.texture.Checker
@@ -62,7 +63,9 @@ fun bouncingBalls() {
         Vec3(0.0, 1.0, 0.0),
 
         0.6,
-        10.0
+        10.0,
+
+        Color(0.7, 0.8, 1.0)
     )
 
     cam.render(bvhWorld)
@@ -88,7 +91,8 @@ fun checkeredSpheres() {
         Vec3(0.0, 0.0, 0.0),
         Vec3(0.0, 1.0, 0.0),
 
-        0.0
+        0.0,
+        background = Color(0.7, 0.8, 1.0)
     )
 
     cam.render(world)
@@ -112,7 +116,8 @@ fun perlinSpheres() {
         Vec3(0.0, 0.0, 0.0),
         Vec3(0.0, 1.0, 0.0),
 
-        0.0
+        0.0,
+        background = Color(0.7, 0.8, 1.0)
     )
 
     cam.render(world)
@@ -143,7 +148,35 @@ fun quads() {
         Vec3(0.0, 0.0, 0.0),
         Vec3(0.0, 1.0, 0.0),
         0.0,
-        10.0
+        10.0,
+        Color(0.7, 0.8, 1.0)
+    )
+
+    cam.render(world)
+}
+
+fun simpleLight() {
+    val world = HittableList()
+
+    val perText = Noise(4.0)
+    world.add(Sphere(Vec3(0.0, -1000.0, 0.0), 1000.0, Lambertian(perText)))
+    world.add(Sphere(Vec3(0.0, 2.0, 0.0), 2.0, Lambertian(perText)))
+
+    val diffLight = DiffuseLight(Color(4.0, 4.0, 4.0))
+    world.add(Quadrilateral(Vec3(3.0, 1.0, -2.0), Vec3(2.0, 0.0, 0.0), Vec3(0.0, 2.0, 0.0), diffLight))
+
+    val cam = Camera(
+        16.0 / 9.0,
+        400,
+        100,
+        50,
+        20.0,
+        Vec3(26.0, 3.0, 6.0),
+        Vec3(0.0, 2.0, 0.0),
+        Vec3(0.0, 1.0, 0.0),
+        0.0,
+        10.0,
+        Color(0.0, 0.0, 0.0)
     )
 
     cam.render(world)
@@ -153,5 +186,6 @@ fun main() {
 //    bouncingBalls()
 //    checkeredSpheres()
 //    perlinSpheres()
-    quads()
+//    quads()
+    simpleLight()
 }
