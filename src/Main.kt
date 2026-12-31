@@ -2,11 +2,12 @@ import camera.Camera
 import hittable.Hittable
 import hittable.bbox.BVHNode
 import hittable.HittableList
-import hittable.Quadrilateral
-import hittable.Quadrilateral.Companion.box
-import hittable.Sphere
+import hittable.`object`.Quadrilateral
+import hittable.`object`.Quadrilateral.Companion.box
+import hittable.`object`.Sphere
 import hittable.instance.RotateY
 import hittable.instance.Translate
+import hittable.`object`.ConstantMedium
 import utils.Color
 import material.Dielectric
 import material.DiffuseLight
@@ -16,7 +17,6 @@ import material.texture.Checker
 import material.texture.Noise
 import utils.Vec3
 import utils.randomVec3
-import javax.sound.sampled.Port
 import kotlin.random.Random
 
 fun bouncingBalls() {
@@ -230,11 +230,57 @@ fun cornellBox() {
     cam.render(world)
 }
 
+fun cornellSmoke() {
+    val world = HittableList()
+
+    val red = Lambertian(Color(0.65, 0.05, 0.05))
+    val white = Lambertian(Color(0.73, 0.73, 0.73))
+    val green = Lambertian(Color(0.12, 0.45, 0.15))
+    val light = DiffuseLight(Color(7.0, 7.0, 7.0))
+
+    world.add(Quadrilateral(Vec3(555.0, 0.0, 0.0), Vec3(0.0, 555.0, 0.0), Vec3(0.0, 0.0, 555.0), green))
+    world.add(Quadrilateral(Vec3(0.0, 0.0, 0.0), Vec3(0.0, 555.0, 0.0), Vec3(0.0, 0.0, 555.0), red))
+    world.add(Quadrilateral(Vec3(113.0, 554.0, 127.0), Vec3(330.0, 0.0, 0.0), Vec3(0.0, 0.0, 305.0), light))
+    world.add(Quadrilateral(Vec3(0.0, 555.0, 0.0), Vec3(555.0, 0.0, 0.0), Vec3(0.0, 0.0, 555.0), white))
+    world.add(Quadrilateral(Vec3(0.0, 0.0, 0.0), Vec3(555.0, 0.0, 0.0), Vec3(0.0, 0.0, 555.0), white))
+    world.add(Quadrilateral(Vec3(0.0, 0.0, 555.0), Vec3(555.0, 0.0, 0.0), Vec3(0.0, 555.0, 0.0), white))
+
+    val box1 = Translate(
+        RotateY(box(Vec3(), Vec3(165.0, 330.0, 165.0), white), 15.0),
+        Vec3(265.0, 0.0, 295.0)
+    )
+    val box2 = Translate(
+        RotateY(box(Vec3(), Vec3(165.0, 165.0, 165.0), white), -18.0),
+        Vec3(130.0, 0.0, 65.0)
+    )
+
+    // Turn the boxes into smoke and fog
+    world.add(ConstantMedium(box1, 0.01, Color(0.0, 0.0, 0.0)))
+    world.add(ConstantMedium(box2, 0.01, Color(1.0, 1.0, 1.0)))
+
+    val cam = Camera(
+        1.0,
+        600,
+        200,
+        50,
+        40.0,
+        Vec3(278.0, 278.0, -800.0),
+        Vec3(278.0, 278.0, 0.0),
+        Vec3(0.0, 1.0, 0.0),
+        0.0,
+        10.0,
+        Color(0.0, 0.0, 0.0)
+    )
+
+    cam.render(world)
+}
+
 fun main() {
 //    bouncingBalls()
 //    checkeredSpheres()
 //    perlinSpheres()
 //    quads()
 //    simpleLight()
-    cornellBox()
+//    cornellBox()
+    cornellSmoke()
 }

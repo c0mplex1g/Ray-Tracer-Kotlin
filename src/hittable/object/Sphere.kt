@@ -1,5 +1,7 @@
-package hittable
+package hittable.`object`
 
+import hittable.HitRecord
+import hittable.Hittable
 import utils.Ray
 import utils.Vec3
 import hittable.bbox.AABB

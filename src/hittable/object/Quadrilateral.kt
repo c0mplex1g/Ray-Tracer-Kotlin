@@ -1,5 +1,8 @@
-package hittable
+package hittable.`object`
 
+import hittable.HitRecord
+import hittable.Hittable
+import hittable.HittableList
 import hittable.bbox.AABB
 import material.Material
 import utils.Interval
