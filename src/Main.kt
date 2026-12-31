@@ -163,6 +163,7 @@ fun simpleLight() {
     world.add(Sphere(Vec3(0.0, 2.0, 0.0), 2.0, Lambertian(perText)))
 
     val diffLight = DiffuseLight(Color(4.0, 4.0, 4.0))
+    world.add(Sphere(Vec3(0.0, 7.0, 0.0), 2.0, diffLight))
     world.add(Quadrilateral(Vec3(3.0, 1.0, -2.0), Vec3(2.0, 0.0, 0.0), Vec3(0.0, 2.0, 0.0), diffLight))
 
     val cam = Camera(
@@ -182,10 +183,43 @@ fun simpleLight() {
     cam.render(world)
 }
 
+fun cornellBox() {
+    val world = HittableList()
+
+    val red = Lambertian(Color(0.65, 0.05, 0.05))
+    val white = Lambertian(Color(0.73, 0.73, 0.73))
+    val green = Lambertian(Color(0.12, 0.45, 0.15))
+    val light = DiffuseLight(Color(15.0, 15.0, 15.0))
+
+    world.add(Quadrilateral(Vec3(555.0, 0.0, 0.0), Vec3(0.0, 555.0, 0.0), Vec3(0.0, 0.0, 555.0), green))
+    world.add(Quadrilateral(Vec3(0.0, 0.0, 0.0), Vec3(0.0, 555.0, 0.0), Vec3(0.0, 0.0, 555.0), red))
+    world.add(Quadrilateral(Vec3(343.0, 554.0, 332.0), Vec3(-130.0, 0.0, 0.0), Vec3(0.0, 0.0, -105.0), light))
+    world.add(Quadrilateral(Vec3(0.0, 0.0, 0.0), Vec3(555.0, 0.0, 0.0), Vec3(0.0, 0.0, 555.0), white))
+    world.add(Quadrilateral(Vec3(555.0, 555.0, 555.0), Vec3(-555.0, 0.0, 0.0), Vec3(0.0, 0.0, -555.0), white))
+    world.add(Quadrilateral(Vec3(0.0, 0.0, 555.0), Vec3(555.0, 0.0, 0.0), Vec3(0.0, 555.0, 0.0), white))
+
+    val cam = Camera(
+        1.0,
+        600,
+        200,
+        50,
+        40.0,
+        Vec3(278.0, 278.0, -800.0),
+        Vec3(278.0, 278.0, 0.0),
+        Vec3(0.0, 1.0, 0.0),
+        0.0,
+        10.0,
+        Color(0.0, 0.0, 0.0)
+    )
+
+    cam.render(world)
+}
+
 fun main() {
 //    bouncingBalls()
 //    checkeredSpheres()
 //    perlinSpheres()
 //    quads()
-    simpleLight()
+//    simpleLight()
+    cornellBox()
 }
