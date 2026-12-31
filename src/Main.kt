@@ -2,10 +2,11 @@ import camera.Camera
 import hittable.bbox.BVHNode
 import hittable.HittableList
 import hittable.Sphere
-import material.Color
+import material.texture.Color
 import material.Dielectric
 import material.Lambertian
 import material.Metal
+import material.texture.Checker
 import utils.Ray
 import utils.Vec3
 import utils.randomVec3
@@ -15,8 +16,11 @@ import kotlin.random.Random
 fun main() {
     val world = HittableList()
 
-    val groundMaterial = Lambertian(Color(0.5, 0.5, 0.5))
-    world.add(Sphere(Vec3(0.0, -1000.0, 0.0), 1000.0, groundMaterial))
+//    val groundMaterial = Lambertian(Color(0.5, 0.5, 0.5))
+//    world.add(Sphere(Vec3(0.0, -1000.0, 0.0), 1000.0, groundMaterial))
+
+    val checker = Checker(0.32, Color(0.2, 0.3, 0.1), Color(0.9, 0.9, 0.9))
+    world.add(Sphere(Vec3(0.0, -1000.0, 0.0), 1000.0, Lambertian(checker)))
 
     for (a in -11..<11) {
         for (b in -11..<11) {

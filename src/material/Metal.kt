@@ -1,6 +1,7 @@
 package material
 
 import hittable.HitRecord
+import material.texture.Color
 import utils.Ray
 import utils.randomUnitVector
 import utils.times

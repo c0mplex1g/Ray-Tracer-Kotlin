@@ -11,6 +11,9 @@ data class HitRecord(
     val t: Double,
     var frontFace: Boolean
 ) {
+    val u = 0.0
+    val v = 0.0
+
     fun setFaceNormal(r: Ray, outwardNormal: Vec3) {
         frontFace = r.direction.dot(outwardNormal) < 0
         normal = if (frontFace) outwardNormal else -outwardNormal

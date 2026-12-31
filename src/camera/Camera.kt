@@ -1,8 +1,8 @@
 package camera
 
 import hittable.Hittable
-import material.Color
-import material.writeColor
+import material.texture.Color
+import material.texture.writeColor
 import utils.*
 import java.io.File
 import kotlin.math.tan

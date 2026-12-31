@@ -1,4 +1,4 @@
-package material
+package material.texture
 
 import utils.Interval
 import utils.Vec3
