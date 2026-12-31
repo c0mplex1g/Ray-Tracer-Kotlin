@@ -1,3 +1,5 @@
+package utils
+
 const val infinity = Double.POSITIVE_INFINITY
 const val pi = 3.141592653589793
 

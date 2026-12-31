@@ -1,3 +1,9 @@
+package camera
+
+import hittable.Hittable
+import material.Color
+import material.writeColor
+import utils.*
 import java.io.File
 import kotlin.math.tan
 import kotlin.random.Random

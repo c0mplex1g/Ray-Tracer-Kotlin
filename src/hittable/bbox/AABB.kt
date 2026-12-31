@@ -1,3 +1,8 @@
+package hittable.bbox
+
+import utils.Interval
+import utils.Ray
+import utils.Vec3
 import kotlin.math.max
 import kotlin.math.min
 

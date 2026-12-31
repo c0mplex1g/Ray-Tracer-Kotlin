@@ -1,3 +1,10 @@
+package hittable
+
+import utils.Ray
+import utils.Vec3
+import hittable.bbox.AABB
+import material.Material
+import utils.Interval
 import kotlin.math.max
 import kotlin.math.sqrt
 

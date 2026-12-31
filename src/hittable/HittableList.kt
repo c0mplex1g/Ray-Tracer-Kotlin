@@ -1,3 +1,9 @@
+package hittable
+
+import utils.Interval
+import utils.Ray
+import hittable.bbox.AABB
+
 class HittableList() : Hittable {
     private val objects = mutableListOf<Hittable>()
     private var bbox = AABB()
