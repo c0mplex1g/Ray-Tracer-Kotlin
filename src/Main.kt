@@ -34,6 +34,8 @@ fun main() {
     world.add(Sphere(Vec3(-4.0, 1.0, 0.0), 1.0, Lambertian(Color(0.4, 0.2, 0.1))))
     world.add(Sphere(Vec3(4.0, 1.0, 0.0), 1.0, Metal(Color(0.7, 0.6, 0.5), 0.0)))
 
+    val bvhWorld = HittableList(BVHNode(world))
+
     val cam = Camera(
         16.0 / 9.0,
         400,
@@ -49,7 +51,7 @@ fun main() {
         10.0
     )
 
-    cam.render(world)
+    cam.render(bvhWorld)
 
 }
 

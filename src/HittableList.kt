@@ -1,6 +1,12 @@
-class HittableList : Hittable {
+class HittableList() : Hittable {
     private val objects = mutableListOf<Hittable>()
     private var bbox = AABB()
+
+    constructor(obj: Hittable) : this() {
+        add(obj)
+    }
+
+    fun getObjects() : MutableList<Hittable> = this.objects
 
     fun add(obj: Hittable) {
         objects.add(obj)

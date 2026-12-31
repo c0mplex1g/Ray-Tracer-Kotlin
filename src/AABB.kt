@@ -18,6 +18,11 @@ class AABB(
         Interval(a.z, b.z)
     )
 
+    companion object {
+        val EMPTY = AABB(Interval.EMPTY, Interval.EMPTY, Interval.EMPTY)
+        val UNIVERSE = AABB(Interval.UNIVERSE, Interval.UNIVERSE, Interval.UNIVERSE)
+    }
+
     fun axisInterval(n: Int) : Interval {
         return when (n) {
             1 -> y
@@ -26,30 +31,28 @@ class AABB(
         }
     }
 
-    fun hit(r: Ray, rayT: Interval) : Boolean {
-        val rayOrig = r.origin
-        val rayDir = r.direction
+    fun hit(r: Ray, rayT: Interval): Boolean {
+        var tMin = rayT.min
+        var tMax = rayT.max
 
         for (axis in 0..<3) {
             val ax = axisInterval(axis)
-            val adinv = 1.0 / rayDir[axis]
+            val adinv = 1.0 / r.direction[axis]
 
-            val t0 = (ax.min - rayOrig[axis]) * adinv
-            val t1 = (ax.max - rayOrig[axis]) * adinv
+            val t0 = (ax.min - r.origin[axis]) * adinv
+            val t1 = (ax.max - r.origin[axis]) * adinv
 
-            if (t0 < t1) {
-                if (t0 > rayT.min) rayT.min = t0
-                if (t1 < rayT.max) rayT.max = t1
-            } else {
-                if (t1 > rayT.min) rayT.min = t1
-                if (t0 < rayT.max) rayT.max = t0
-            }
+            tMin = max(tMin, min(t0, t1))
+            tMax = min(tMax, max(t0, t1))
 
-            if (rayT.max <= rayT.min)
-                return false
+            if (tMax <= tMin) return false
         }
 
         return true
     }
 
+    fun longestAxis() : Int {
+        return if (x.size() > y.size()) if (x.size() > z.size()) 0 else 2
+        else if (y.size() > z.size()) 1 else 2
+    }
 }

@@ -2,13 +2,18 @@ import kotlin.math.max
 import kotlin.math.min
 
 class Interval(
-    var min: Double = Double.POSITIVE_INFINITY,
-    var max: Double = Double.NEGATIVE_INFINITY
+    val min: Double = Double.POSITIVE_INFINITY,
+    val max: Double = Double.NEGATIVE_INFINITY
 ) {
     constructor(a: Interval, b: Interval) : this(
         min(a.min, b.min),
         max(a.max, b.max)
     )
+
+    companion object {
+        val EMPTY = Interval()
+        val UNIVERSE = Interval(Double.NEGATIVE_INFINITY, Double.POSITIVE_INFINITY)
+    }
 
     fun size() : Double = max - min
 
